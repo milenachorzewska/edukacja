@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fizyka Barw i Optyka Światła — Neoplastyczna Podróż po Widmie</title>
+
+    <!-- MathJax 3 do czystego renderowania równań matematycznych -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        :root {
+            --m-blue: #003DA5;
+            --m-red: #D62828;
+            --m-yellow: #F7B801;
+            --m-black: #141414;
+            --m-bg: #F7F5EE;
+            --m-surface: #FFFFFF;
+            --m-muted: #4A4A4A;
+            --m-grid: #E3DFD3;
+            --b-heavy: 4px solid var(--m-black);
+            --b-med: 3px solid var(--m-black);
+            --b-thin: 2px solid var(--m-black);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-padding-top: 76px;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--m-bg);
+            color: var(--m-black);
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+            line-height: 1.65;
+        }
+
+        /* --- NAWIGACJA MONDRIANA --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--m-surface);
+            border-bottom: var(--b-heavy);
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            min-height: 62px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--m-black);
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .brand-tile {
+            width: 24px;
+            align-self: stretch;
+            background-color: var(--m-red);
+            border-right: var(--b-med);
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: stretch;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            display: flex;
+            border-left: var(--b-thin);
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            text-decoration: none;
+            color: var(--m-black);
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            transition: background-color 0.18s ease, color 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--m-bg);
+        }
+
+        .nav-links a.active {
+            background-color: var(--m-blue);
+            color: #FFFFFF;
+        }
+
+        .nav-links li:last-child a.active {
+            background-color: var(--m-yellow);
+            color: var(--m-black);
+        }
+
+        .menu-toggle {
+            display: none;
+            background-color: var(--m-yellow);
+            color: var(--m-black);
+            border: none;
+            border-left: var(--b-med);
+            padding: 0 18px;
+            font-weight: 900;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* --- KONTENER GŁÓWNY --- */
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px 18px 56px;
+        }
+
+        /* --- HERO BANNER --- */
+        .hero {
+            background-color: var(--m-surface);
+            border: var(--b-heavy);
+            box-shadow: 10px 10px 0 var(--m-black);
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            margin-bottom: 36px;
+        }
+
+        .hero-text {
+            padding: 34px 32px;
+            border-right: var(--b-heavy);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+            min-width: 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--m-yellow);
+            border: var(--b-thin);
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            width: fit-content;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+            line-height: 1.14;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-lead {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #2B2B2B;
+            max-width: 56ch;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border: var(--b-med);
+            font-weight: 800;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 var(--m-black);
+        }
+
+        .btn:active {
+            transform: translate(0, 0);
+            box-shadow: none;
+        }
+
+        .btn-blue {
+            background-color: var(--m-blue);
+            color: #FFFFFF;
+        }
+
+        .btn-white {
+            background-color: var(--m-surface);
+            color: var(--m-black);
+        }
+
+        .hero-art {
+            display: grid;
+            grid-template-rows: minmax(260px, 1fr) 54px;
+            background-color: var(--m-bg);
+            min-width: 0;
+        }
+
+        #heroCanvas {
+            display: block;
+            width: 100%;
+            height: 280px;
+        }
+
+        .hero-strip {
+            border-top: var(--b-heavy);
+            display: grid;
+            grid-template-columns: 1fr 1.4fr 0.8fr;
+        }
+
+        .strip-red {
+            background-color: var(--m-red);
+            border-right: var(--b-heavy);
+        }
+
+        .strip-white {
+            background-color: var(--m-surface);
+            border-right: var(--b-heavy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0 8px;
+            text-align: center;
+        }
+
+        .strip-blue {
+            background-color: var(--m-blue);
+        }
+
+        /* --- SEKCJE TREŚCI --- */
+        .section-block {
+            background-color: var(--m-surface);
+            border: var(--b-heavy);
+            margin-bottom: 34px;
+            box-shadow: 7px 7px 0 var(--m-black);
+        }
+
+        .section-header {
+            display: grid;
+            grid-template-columns: 18px minmax(0, 1fr) auto;
+            border-bottom: var(--b-heavy);
+            background-color: var(--m-surface);
+        }
+
+        .sec-bar-blue { background-color: var(--m-blue); border-right: var(--b-med); }
+        .sec-bar-red { background-color: var(--m-red); border-right: var(--b-med); }
+        .sec-bar-yellow { background-color: var(--m-yellow); border-right: var(--b-med); }
+
+        .section-title-box {
+            padding: 18px 24px;
+            min-width: 0;
+        }
+
+        .section-title-box h2 {
+            margin: 0 0 4px 0;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+        }
+
+        .section-title-box p {
+            margin: 0;
+            color: var(--m-muted);
+            font-size: 0.95rem;
+        }
+
+        .section-tag {
+            border-left: var(--b-med);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            font-weight: 900;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background-color: var(--m-bg);
+            white-space: nowrap;
+        }
+
+        .section-body {
+            padding: 24px;
+        }
+
+        /* --- SIATKI MERYTORYCZNE I CIEKAWOSTKI --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            border: var(--b-med);
+            background-color: var(--m-bg);
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .card.white {
+            background-color: var(--m-surface);
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 1.12rem;
+            font-weight: 800;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 0.96rem;
+        }
+
+        .formula-box {
+            background-color: var(--m-surface);
+            border: var(--b-thin);
+            border-left: 7px solid var(--m-blue);
+            padding: 12px 16px;
+            margin: 6px 0;
+            overflow-x: auto;
+        }
+
+        .formula-box.red { border-left-color: var(--m-red); }
+        .formula-box.yellow { border-left-color: var(--m-yellow); }
+
+        .curiosity {
+            border: var(--b-med);
+            background-color: var(--m-surface);
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .curiosity-head {
+            padding: 10px 16px;
+            font-weight: 900;
+            font-size: 0.84rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: var(--b-thin);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .curiosity-head.yellow { background-color: var(--m-yellow); color: var(--m-black); }
+        .curiosity-head.blue { background-color: var(--m-blue); color: #FFFFFF; }
+        .curiosity-head.red { background-color: var(--m-red); color: #FFFFFF; }
+
+        .curiosity-body {
+            padding: 16px;
+            font-size: 0.95rem;
+        }
+
+        .curiosity-body h4 {
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .curiosity-body p {
+            margin: 0;
+        }
+
+        /* --- PASEK WIDMA ŚWIATŁA WIDZIALNEGO --- */
+        .spectrum-bar {
+            height: 36px;
+            border: var(--b-med);
+            background: linear-gradient(
+                90deg,
+                #2b0057 0%,
+                #3b00b3 10%,
+                #003da5 24%,
+                #00a8c6 38%,
+                #16a34a 52%,
+                #f7b801 66%,
+                #f97316 80%,
+                #d62828 92%,
+                #5c0000 100%
+            );
+            margin: 14px 0 6px;
+        }
+
+        .spectrum-labels {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: var(--m-muted);
+        }
+
+        /* --- MODUŁY INTERAKTYWNE (SYMULATORY) --- */
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .controls-panel {
+            border: var(--b-med);
+            background-color: var(--m-bg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .slider-item {
+            background-color: var(--m-surface);
+            border: var(--b-thin);
+            padding: 10px 12px;
+        }
+
+        .slider-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .badge {
+            background-color: var(--m-yellow);
+            border: 1.5px solid var(--m-black);
+            padding: 1px 8px;
+            font-size: 0.83rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--m-blue);
+            cursor: pointer;
+            margin: 4px 0 0;
+        }
+
+        .preset-group {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .preset-btn {
+            background-color: var(--m-surface);
+            border: var(--b-thin);
+            padding: 8px 6px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+
+        .preset-btn:hover {
+            background-color: var(--m-blue);
+            color: #FFFFFF;
+        }
+
+        .sim-output {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .canvas-frame {
+            border: var(--b-med);
+            background-color: var(--m-surface);
+            padding: 10px;
+            min-width: 0;
+        }
+
+        .canvas-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .pill-info {
+            background-color: var(--m-bg);
+            border: 1.5px solid var(--m-black);
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        canvas.interactive-canvas {
+            display: block;
+            width: 100%;
+            border: var(--b-thin);
+            background-color: #FCFBF7;
+        }
+
+        .live-note {
+            border: var(--b-thin);
+            border-left: 7px solid var(--m-red);
+            background-color: var(--m-bg);
+            padding: 12px 14px;
+            font-size: 0.93rem;
+        }
+
+        .swatch-preview {
+            height: 84px;
+            border: var(--b-med);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 0 10px;
+            text-align: center;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        /* --- STOPKA --- */
+        footer {
+            border-top: var(--b-heavy);
+            background-color: var(--m-surface);
+            display: grid;
+            grid-template-columns: 36px minmax(0, 1fr) 160px;
+        }
+
+        .ft-yellow {
+            background-color: var(--m-yellow);
+            border-right: var(--b-heavy);
+        }
+
+        .ft-content {
+            padding: 18px 24px;
+            font-size: 0.9rem;
+            color: var(--m-muted);
+        }
+
+        .ft-blue {
+            background-color: var(--m-blue);
+            border-left: var(--b-heavy);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* --- RESPONSYWNOŚĆ (TELEFONY I TABLETY) --- */
+        @media (max-width: 960px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero-text {
+                border-right: none;
+                border-bottom: var(--b-heavy);
+            }
+            .sim-grid {
+                grid-template-columns: 1fr;
+            }
+            .grid-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 62px;
+                left: 0;
+                right: 0;
+                background-color: var(--m-surface);
+                border-bottom: var(--b-heavy);
+                flex-direction: column;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-links li {
+                border-left: none;
+                border-top: var(--b-thin);
+            }
+            .nav-links a {
+                padding: 14px 20px;
+                width: 100%;
+            }
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .section-header {
+                grid-template-columns: 12px minmax(0, 1fr);
+            }
+            .section-tag {
+                display: none;
+            }
+            footer {
+                grid-template-columns: 18px minmax(0, 1fr);
+            }
+            .ft-blue {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAWIGACJA -->
+    <nav class="navbar" aria-label="Główna nawigacja">
+        <a href="#start" class="brand">
+            <span class="brand-tile" aria-hidden="true"></span>
+            Optyka &amp; Barwy
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">
+            Menu
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#natura-swiatla" class="nav-link">Widmo</a></li>
+            <li><a href="#symulator-nieba" class="nav-link">Niebo</a></li>
+            <li><a href="#percepcja" class="nav-link">Oko i Mózg</a></li>
+            <li><a href="#interferencja" class="nav-link">Cienkie Warstwy</a></li>
+            <li><a href="#ciekawostki" class="nav-link">Paradoksy</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- SEKCJA POWITALNA (HERO) -->
+        <header id="start" class="hero">
+            <div class="hero-text">
+                <span class="eyebrow">Fizyka optyki • Popularyzacja nauki</span>
+                <h1>Skąd biorą się kolory świata — od rozpraszania w atmosferze po iluzje naszego mózgu</h1>
+                <p class="hero-lead">
+                    Kolor nie jest cechą zapisaną na stałe w przedmiotach. To spotkanie fizyki fal elektromagnetycznych, struktury materii oraz ewolucyjnego kompromisu w siatkówce ludzkiego oka. Zbadaj, dlaczego niebo zmienia barwę, czemu róż nie istnieje w tęczy i jak bańka mydlana maluje świat interferencją.
+                </p>
+                <div class="hero-actions">
+                    <a href="#symulator-nieba" class="btn btn-blue">Uruchom symulator nieba</a>
+                    <a href="#ciekawostki" class="btn btn-white">Odkryj nieoczywistości</a>
+                </div>
+            </div>
+            <div class="hero-art">
+                <canvas id="heroCanvas" aria-label="Animowana kompozycja fal świetlnych i siatki Mondriana"></canvas>
+                <div class="hero-strip">
+                    <div class="strip-red"></div>
+                    <div class="strip-white">380 nm – 780 nm</div>
+                    <div class="strip-blue"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SEKCJA 1: NATURA ŚWIATŁA I WIDMO -->
+        <section id="natura-swiatla" class="section-block">
+            <div class="section-header">
+                <div class="sec-bar-blue"></div>
+                <div class="section-title-box">
+                    <h2>1. Światło jako fala i foton: wąskie okno widzenia</h2>
+                    <p>Dlaczego z całego oceanu promieniowania elektromagnetycznego widzimy zaledwie jedną oktawę?</p>
+                </div>
+                <div class="section-tag">Widmo EM</div>
+            </div>
+            <div class="section-body">
+                <p>
+                    Światło widzialne to niewielki wycinek widma fal elektromagnetycznych o długościach fali $\lambda$ mieszczących się w przybliżeniu między $380\text{ nm}$ (głęboki fiolet) a $780\text{ nm}$ (ciemnoczerwony kraniec widma). Każdy foton niesie porcję energii odwrotnie proporcjonalną do długości fali:
+                </p>
+                <div class="formula-box">
+                    $$E = h\nu = \frac{hc}{\lambda}, \qquad c = \lambda \nu \approx 2{,}998 \cdot 10^8\text{ m/s}$$
+                </div>
+                <p>
+                    Fotony fioletowe ($\lambda \approx 400\text{ nm}$) mają energię ok. $3{,}1\text{ eV}$ — niemal dwukrotnie większą niż fotony czerwone ($\lambda \approx 700\text{ nm}$, ok. $1{,}77\text{ eV}$). To wąskie okno widzenia nie jest przypadkiem: dokładnie w tym zakresie nasza atmosfera jest przezroczysta, a Słońce emituje najwięcej energii.
+                </p>
+
+                <div class="spectrum-bar" role="img" aria-label="Widmo światła widzialnego od fioletu do czerwieni"></div>
+                <div class="spectrum-labels">
+                    <span>380 nm (Fiolet)</span>
+                    <span>460 nm (Niebieski)</span>
+                    <span>540 nm (Zielony)</span>
+                    <span>580 nm (Żółty)</span>
+                    <span>650 nm (Czerwony)</span>
+                    <span>780 nm</span>
+                </div>
+
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="card">
+                        <h3>Dyspersja: dlaczego pryzmat rozszczepia biel?</h3>
+                        <p>
+                            W próżni wszystkie barwy biegną z identyczną prędkością $c$. Jednak w szkle lub wodzie współczynnik załamania $n(\lambda)$ rośnie dla krótszych fal (dyspersja normalna). Zgodnie z prawem Snella:
+                        </p>
+                        <div class="formula-box yellow">
+                            $$n_1 \sin\theta_1 = n_2(\lambda) \sin\theta_2$$
+                        </div>
+                        <p>
+                            Światło niebieskie i fioletowe ugina się na granicy ośrodków mocniej niż czerwone, dzięki czemu biała wiązka rozkłada się na ciągłe widmo barw.
+                        </p>
+                    </div>
+                    <div class="card white">
+                        <h3>Barwa przez odejmowanie: absorpcja selektywna</h3>
+                        <p>
+                            Większość przedmiotów wokół nas nie świeci własnym światłem. Barwniki i pigmenty pochłaniają określone długości fal (wzbudzając elektrony w cząsteczkach), a odbijają resztę.
+                        </p>
+                        <p>
+                            <strong>Nieoczywisty wniosek:</strong> zielony liść wcale nie „kocha” zieleni — wręcz przeciwnie, chlorofil pochłania głównie światło niebieskie i czerwone do fotosyntezy, a zielone odrzuca jako najmniej użyteczne energetycznie!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 2: SYMULATOR KOLORU NIEBA -->
+        <section id="symulator-nieba" class="section-block">
+            <div class="section-header">
+                <div class="sec-bar-yellow"></div>
+                <div class="section-title-box">
+                    <h2>2. Interaktywny symulator koloru nieba i światła słonecznego</h2>
+                    <p>Zmieniaj wysokość Słońca, zapylenie atmosfery i zachmurzenie, obserwując przejście od rozpraszania Rayleigha do Mie</p>
+                </div>
+                <div class="section-tag">Atmosfera</div>
+            </div>
+            <div class="section-body">
+                <div class="grid-2" style="margin-bottom: 18px;">
+                    <div class="card white">
+                        <h3>Rozpraszanie Rayleigha ($\propto \lambda^{-4}$)</h3>
+                        <p>
+                            Cząsteczki azotu $\text{N}_2$ i tlenu $\text{O}_2$ są tysiące razy mniejsze od długości fali światła. Rozpraszają one fale krótkie (niebieskie) znacznie silniej niż długie (czerwone):
+                        </p>
+                        <div class="formula-box">
+                            $$\sigma_s(\lambda) \propto \frac{1}{\lambda^4} \implies \frac{\sigma_s(450\text{ nm})}{\sigma_s(650\text{ nm})} \approx \left(\frac{650}{450}\right)^4 \approx 4{,}36$$
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Rozpraszanie Mie i droga optyczna</h3>
+                        <p>
+                            Gdy Słońce zbliża się do horyzontu, jego promienie pokonują wielokrotnie grubszą warstwę powietrza (masę optyczną $m_{\text{air}}$) — błękit zostaje rozproszony po drodze, a do oczu dociera czerwień i pomarańcz.
+                        </p>
+                        <p>
+                            Gdy w powietrzu pojawiają się duże krople wody lub pyły (rozmiar $\gtrsim \lambda$), dominuje <strong>rozpraszanie Mie</strong> — niemal niezależne od barwy, przez co chmury i smog są białe lub szare.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sim-grid">
+                    <div class="controls-panel">
+                        <div class="slider-item">
+                            <div class="slider-row">
+                                <label for="sunAlt">Wysokość Słońca nad horyzontem</label>
+                                <span class="badge"><span id="sunAltVal">42</span>°</span>
+                            </div>
+                            <input id="sunAlt" type="range" min="-4" max="85" step="1" value="42">
+                        </div>
+
+                        <div class="slider-item">
+                            <div class="slider-row">
+                                <label for="aerosol">Aerozole / pyły (efekt Mie)</label>
+                                <span class="badge"><span id="aerosolVal">20</span>%</span>
+                            </div>
+                            <input id="aerosol" type="range" min="0" max="100" step="1" value="20">
+                        </div>
+
+                        <div class="slider-item">
+                            <div class="slider-row">
+                                <label for="clouds">Zachmurzenie (kropelki wody)</label>
+                                <span class="badge"><span id="cloudsVal">15</span>%</span>
+                            </div>
+                            <input id="clouds" type="range" min="0" max="100" step="1" value="15">
+                        </div>
+
+                        <div class="preset-group" aria-label="Szybkie scenariusze atmosferyczne">
+                            <button type="button" class="preset-btn" data-sun="65" data-aer="8" data-cld="5">Czyste południe</button>
+                            <button type="button" class="preset-btn" data-sun="3" data-aer="35" data-cld="15">Złoty zachód</button>
+                            <button type="button" class="preset-btn" data-sun="18" data-aer="88" data-cld="25">Pył / smog / Mars</button>
+                            <button type="button" class="preset-btn" data-sun="35" data-aer="40" data-cld="92">Pochmurny dzień</button>
+                        </div>
+                    </div>
+
+                    <div class="sim-output">
+                        <div class="canvas-frame">
+                            <div class="canvas-top">
+                                <span>Podgląd nieboskłonu (zenit → horyzont)</span>
+                                <span class="pill-info" id="airMassInfo">Droga optyczna: 1.49 × atmosfera</span>
+                            </div>
+                            <canvas id="skyCanvas" class="interactive-canvas" height="230"></canvas>
+                        </div>
+
+                        <div class="canvas-frame">
+                            <div class="canvas-top">
+                                <span>Widmo światła docierającego z nieba i tarczy Słońca</span>
+                                <span class="pill-info">Niebieska linia: rozproszone niebo | Czerwona: bezpośrednie Słońce</span>
+                            </div>
+                            <canvas id="skySpectrumCanvas" class="interactive-canvas" height="175"></canvas>
+                        </div>
+
+                        <div class="live-note" id="skyExplanation">
+                            <strong>Interpretacja fizyczna:</strong> Wczytuję stan atmosfery...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 3: FIZYKA KONTRA PERCEPCJA -->
+        <section id="percepcja" class="section-block">
+            <div class="section-header">
+                <div class="sec-bar-red"></div>
+                <div class="section-title-box">
+                    <h2>3. Fizyka kontra percepcja: dlaczego „różowy” nie istnieje w widmie?</h2>
+                    <p>Trzy typy czopków w siatkówce (S, M, L), metameria oraz tajemnica barw pozawidmowych</p>
+                </div>
+                <div class="section-tag">Oko i Mózg</div>
+            </div>
+            <div class="section-body">
+                <p>
+                    W fizyce każdemu światłu monochromatycznemu odpowiada konkretna długość fali $\lambda$. Tymczasem ludzkie oko nie jest spektrometrem — posiada tylko trzy rodzaje fotoreceptorów czopkowych wrażliwych na krótkie (<strong>S</strong>, maksimum ok. $445\text{ nm}$), średnie (<strong>M</strong>, ok. $535\text{ nm}$) i długie (<strong>L</strong>, ok. $575\text{ nm}$) fale. Mózg wnioskuje o barwie wyłącznie z <strong>stosunku sygnałów $(S, M, L)$</strong>!
+                </p>
+
+                <div class="sim-grid" style="margin-top: 16px;">
+                    <div class="controls-panel">
+                        <div class="slider-item">
+                            <div class="slider-row">
+                                <label for="beamB">Wiązka krótka (450 nm — niebieski)</label>
+                                <span class="badge"><span id="beamBVal">75</span>%</span>
+                            </div>
+                            <input id="beamB" type="range" min="0" max="100" step="1" value="75">
+                        </div>
+
+                        <div class="slider-item">
+                            <div class="slider-row">
+                                <label for="beamG">Wiązka średnia (540 nm — zielony)</label>
+                                <span class="badge"><span id="beamGVal">0</span>%</span>
+                            </div>
+                            <input id="beamG" type="range" min="0" max="100" step="1" value="0">
+                        </div>
+
+                        <div class="slider-item">
+                            <div class="slider-row">
+                                <label for="beamR">Wiązka długa (650 nm — czerwony)</label>
+                                <span class="badge"><span id="beamRVal">85</span>%</span>
+                            </div>
+                            <input id="beamR" type="range" min="0" max="100" step="1" value="85">
+                        </div>
+
+                        <div class="preset-group">
+                            <button type="button" class="cone-preset" data-b="75" data-g="0" data-r="85">Magenta / Róż</button>
+                            <button type="button" class="cone-preset" data-b="0" data-g="85" data-r="90">Żółty (metamer)</button>
+                            <button type="button" class="cone-preset" data-b="90" data-g="90" data-r="0">Cyjan</button>
+                            <button type="button" class="cone-preset" data-b="95" data-g="95" data-r="95">Biel</button>
+                        </div>
+
+                        <div class="swatch-preview" id="perceivedColorBox">
+                            Postrzegana barwa
+                        </div>
+                    </div>
+
+                    <div class="sim-output">
+                        <div class="canvas-frame">
+                            <div class="canvas-top">
+                                <span>Krzywe czułości czopków S, M, L i aktualne wiązki</span>
+                                <span class="pill-info" id="smlReadout">Pobudzenie: S = 0%, M = 0%, L = 0%</span>
+                            </div>
+                            <canvas id="coneCanvas" class="interactive-canvas" height="235"></canvas>
+                        </div>
+
+                        <div class="live-note" id="coneExplanation">
+                            <strong>Zjawisko optyczne:</strong> Połączenie wiązki 450 nm i 650 nm pobudza jednocześnie czopki S i L przy niemal zerowym sygnale z czopków M. Żadna pojedyncza długość fali w widmie nie potrafi wywołać takiego układu sygnałów — dlatego mózg „wymyśla” róż/magentę jako pomost między końcami widma.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 4: INTERFERENCJA CIENKICH WARSTW -->
+        <section id="interferencja" class="section-block">
+            <div class="section-header">
+                <div class="sec-bar-blue"></div>
+                <div class="section-title-box">
+                    <h2>4. Barwy strukturalne i interferencja w cienkich warstwach</h2>
+                    <p>Dlaczego bańka mydlana, plama oleju na kałuży i skrzydła motyla Morpho mienią się bez grama pigmentu?</p>
+                </div>
+                <div class="section-tag">Falowość</div>
+            </div>
+            <div class="section-body">
+                <p>
+                    Gdy światło pada na cienką błonkę (np. wodę z mydłem o współczynniku załamania $n \approx 1{,}33$ i grubości $d$ rzędu setek nanometrów), część fali odbija się od górnej powierzchni (doznając zmiany fazy o $\pi$), a część wnika do środka i odbija się od dolnej granicy. Obie fale interferują ze sobą. Wzmocnienie w odbiciu zachodzi dla długości fal spełniających warunek:
+                </p>
+                <div class="formula-box red">
+                    $$2 n d \cos\theta_t = \left(m + \frac{1}{2}\right)\lambda, \qquad m = 0, 1, 2, \dots$$
+                </div>
+
+                <div class="sim-grid" style="margin-top: 16px;">
+                    <div class="controls-panel">
+                        <div class="slider-item">
+                            <div class="slider-row">
+                                <label for="filmD">Grubość błonki $d$</label>
+                                <span class="badge"><span id="filmDVal">260</span> nm</span>
+                            </div>
+                            <input id="filmD" type="range" min="10" max="750" step="5" value="260">
+                        </div>
+
+                        <div class="slider-item">
+                            <div class="slider-row">
+                                <label for="filmN">Współczynnik załamania $n$</label>
+                                <span class="badge"><span id="filmNVal">1.33</span></span>
+                            </div>
+                            <input id="filmN" type="range" min="1.20" max="1.65" step="0.01" value="1.33">
+                        </div>
+
+                        <div class="slider-item">
+                            <div class="slider-row">
+                                <label for="filmAngle">Kąt padania światła $\theta$</label>
+                                <span class="badge"><span id="filmAngleVal">15</span>°</span>
+                            </div>
+                            <input id="filmAngle" type="range" min="0" max="70" step="1" value="15">
+                        </div>
+
+                        <div class="swatch-preview" id="filmColorBox">
+                            Kolor odbity od błonki
+                        </div>
+                    </div>
+
+                    <div class="sim-output">
+                        <div class="canvas-frame">
+                            <div class="canvas-top">
+                                <span>Animacja fal i dróg optycznych w cienkiej warstwie</span>
+                                <span class="pill-info" id="filmAnimInfo">Fala górna (skok π) + fala dolna (opóźnienie 2nd cos θₜ)</span>
+                            </div>
+                            <canvas id="filmWaveCanvas" class="interactive-canvas" height="122" aria-label="Animacja interferencji fal świetlnych w cienkiej warstwie"></canvas>
+                        </div>
+
+                        <div class="canvas-frame">
+                            <div class="canvas-top">
+                                <span>Widmowy współczynnik odbicia $R(\lambda)$ cienkiej warstwy</span>
+                                <span class="pill-info" id="filmPeakInfo">Maksimum wzmocnienia: -- nm</span>
+                            </div>
+                            <canvas id="filmCanvas" class="interactive-canvas" height="225"></canvas>
+                        </div>
+                        <div class="live-note" id="filmExplanation">
+                            <strong>Wskazówka:</strong> Zmniejsz grubość błonki poniżej $40\text{ nm}$ (tuż przed pęknięciem bańki mydlanej). Różnica dróg optycznych staje się bliska zeru, a zmiana fazy o $\pi$ przy pierwszym odbiciu wygasza niemal wszystkie barwy — błonka staje się <strong>czarna (niewidoczna)</strong>!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCJA 5: CIEKAWOSTKI I NIEOCZYWISTOŚCI -->
+        <section id="ciekawostki" class="section-block">
+            <div class="section-header">
+                <div class="sec-bar-yellow"></div>
+                <div class="section-title-box">
+                    <h2>5. Gabinet nieoczywistości i paradoksów optycznych</h2>
+                    <p>Zjawiska barwne, które zaskakują nawet po poznaniu podręcznikowych wzorów</p>
+                </div>
+                <div class="section-tag">Ciekawostki</div>
+            </div>
+            <div class="section-body">
+                <div class="grid-3">
+                    <article class="curiosity">
+                        <div class="curiosity-head blue">
+                            <span>Ciekawostka #1</span>
+                            <span>42° i 51°</span>
+                        </div>
+                        <div class="curiosity-body">
+                            <h4>Ciemne pasmo Aleksandra między dwiema tęczami</h4>
+                            <p>
+                                Główna tęcza powstaje po jednym wewnętrznym odbiciu w kropli wody (kąt ok. $40^\circ\text{--}42^\circ$), a słabsza tęcza wtórna — po dwóch odbiciach (ok. $50^\circ\text{--}53^\circ$, z odwróconą kolejnością barw!). Obszar nieba pomiędzy nimi nazywamy <strong>pasmem Aleksandra</strong> — jest wyraźnie ciemniejszy, ponieważ krople nie kierują w ten wąski przedział kątów żadnego światła odbitego wewnętrznie.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="curiosity">
+                        <div class="curiosity-head yellow">
+                            <span>Ciekawostka #2</span>
+                            <span>Dyspersja atmosferyczna</span>
+                        </div>
+                        <div class="curiosity-body">
+                            <h4>Zielony błysk na ułamek sekundy przed zmrokiem</h4>
+                            <p>
+                                Atmosfera Ziemi działa jak olbrzymi, słaby pryzmat. Tuż przed zniknięciem tarczy Słońca pod idealnie czystym horyzontem obraz czerwony zachodzi jako pierwszy, niebieski ulega całkowitemu rozproszeniu po drodze, a na ułamek sekundy na samym czubku tarczy pojawia się szmaragdowy <strong>zielony błysk</strong>.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="curiosity">
+                        <div class="curiosity-head red">
+                            <span>Ciekawostka #3</span>
+                            <span>Absorpcja podczerwieni</span>
+                        </div>
+                        <div class="curiosity-body">
+                            <h4>Dlaczego głęboka woda i lód lodowcowy są niebieskie?</h4>
+                            <p>
+                                Woda nie jest niebieska wyłącznie dlatego, że odbija niebo! Cząsteczki $\text{H}_2\text{O}$ mają drgania własne w podczerwieni, których wyższe harmoniczne (nadtony) słabo pochłaniają czerwony kraniec widma widzialnego. Po przejściu światła przez kilka metrów czystej wody lub zbitego lodu znikają fale czerwone, a pozostaje krystaliczny błękit.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="curiosity">
+                        <div class="curiosity-head yellow">
+                            <span>Ciekawostka #4</span>
+                            <span>Fotoniczne nanostruktury</span>
+                        </div>
+                        <div class="curiosity-body">
+                            <h4>Motyl Morpho nie ma niebieskiego barwnika</h4>
+                            <p>
+                                Gdyby zmielić skrzydła południowoamerykańskiego motyla <em>Morpho</em> na proszek, zniknąłby ich metaliczny błękit — pozostałby brunatny pył melaniny. Kolor tworzy mikroskopijna, przypominająca choinki siatka chitynowych łusek, która wzmacnia interferencyjnie tylko fale o długości ok. $450\text{ nm}$.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="curiosity">
+                        <div class="curiosity-head red">
+                            <span>Ciekawostka #5</span>
+                            <span>Metameria</span>
+                        </div>
+                        <div class="curiosity-body">
+                            <h4>Ten sam kolor z dwóch zupełnie różnych widm</h4>
+                            <p>
+                                Ekran smartfona nie emituje ani jednego fotonu czystego światła żółtego ($\lambda = 580\text{ nm}$)! Wysyła jednocześnie światło czerwone i zielone, które pobudzają czopki M i L w dokładnie takiej samej proporcji jak monochromatyczna wiązka sodowa. Zjawisko to nazywamy <strong>metamerią</strong>.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="curiosity">
+                        <div class="curiosity-head blue">
+                            <span>Ciekawostka #6</span>
+                            <span>Błękit Marsa</span>
+                        </div>
+                        <div class="curiosity-body">
+                            <h4>Na Marsie zachody Słońca są niebieskie</h4>
+                            <p>
+                                W cienkiej atmosferze Marsa unosi się drobny pył tlenku żelaza, który silniej rozprasza światło czerwone na boki (barwiąc marsjański dzień na rdzawobrunatny kolor), natomiast w przód — wokół tarczy zachodzącego Słońca — przepuszcza głównie światło niebieskie! Możesz to odtworzyć w symulatorze powyżej.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- STOPKA -->
+    <footer>
+        <div class="ft-yellow" aria-hidden="true"></div>
+        <div class="ft-content">
+            <strong>Fizyka Barw i Optyka Światła</strong> — inspiracja: Piet Mondrian.
+        </div>
+        <div class="ft-blue">Optyka • Kolor</div>
+    </footer>
+
+    <script>
+        /* =========================================================
+           1. NAWIGACJA MOBILNA I ACTIVE LINK
+           ========================================================= */
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+        const navAnchors = document.querySelectorAll(".nav-link");
+        const sections = document.querySelectorAll("section[id]");
+
+        menuToggle.addEventListener("click", () => {
+            const opened = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(opened));
+        });
+
+        navAnchors.forEach((link) => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        function updateActiveNav() {
+            let currentId = "";
+            const offset = 130;
+            sections.forEach((sec) => {
+                const top = sec.offsetTop - offset;
+                if (window.scrollY >= top) {
+                    currentId = sec.id;
+                }
+            });
+            navAnchors.forEach((a) => {
+                a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+            });
+        }
+
+        window.addEventListener("scroll", updateActiveNav, { passive: true });
+        updateActiveNav();
+
+        /* =========================================================
+           POMOCNICZA FUNKCJA DLA OSTREGO CANVASU (DPR)
+           ========================================================= */
+        function setupHiDPICanvas(canvas, fallbackHeight) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+            const rect = canvas.getBoundingClientRect();
+            const parentWidth = canvas.parentElement ? canvas.parentElement.clientWidth - 20 : 600;
+            const width = Math.max(220, Math.floor(rect.width || parentWidth));
+            const height = Math.max(90, Math.floor(rect.height || parseInt(canvas.getAttribute("height"), 10) || fallbackHeight));
+
+            if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
+            }
+            const ctx = canvas.getContext("2d");
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            return { ctx, width, height };
+        }
+
+        /* =========================================================
+           2. ANIMACJA W BANERZE POWITALNYM (HERO CANVAS)
+           ========================================================= */
+        const heroCanvas = document.getElementById("heroCanvas");
+        let pointerNorm = { x: 0.5, y: 0.5 };
+
+        heroCanvas.addEventListener("mousemove", (e) => {
+            const r = heroCanvas.getBoundingClientRect();
+            pointerNorm.x = (e.clientX - r.left) / Math.max(1, r.width);
+            pointerNorm.y = (e.clientY - r.top) / Math.max(1, r.height);
+        });
+
+        function renderHero(ts) {
+            const { ctx, width, height } = setupHiDPICanvas(heroCanvas, 280);
+            const t = (ts || 0) * 0.0012;
+
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "#FCFBF7";
+            ctx.fillRect(0, 0, width, height);
+
+            const splitX = width * (0.34 + 0.05 * Math.sin(t * 0.8) + (pointerNorm.x - 0.5) * 0.08);
+            const splitY = height * (0.42 + 0.05 * Math.cos(t * 0.7) + (pointerNorm.y - 0.5) * 0.08);
+
+            ctx.fillStyle = "#F7B801";
+            ctx.fillRect(0, 0, splitX, splitY);
+
+            ctx.fillStyle = "#003DA5";
+            ctx.fillRect(splitX, splitY, width - splitX, height - splitY);
+
+            const redW = width * 0.22;
+            const redH = splitY * 0.55;
+            ctx.fillStyle = "#D62828";
+            ctx.fillRect(width - redW, 0, redW, redH);
+
+            ctx.strokeStyle = "#141414";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(splitX, 0);
+            ctx.lineTo(splitX, height);
+            ctx.moveTo(0, splitY);
+            ctx.lineTo(width, splitY);
+            ctx.moveTo(width - redW, 0);
+            ctx.lineTo(width - redW, splitY);
+            ctx.moveTo(width - redW, redH);
+            ctx.lineTo(width, redH);
+            ctx.stroke();
+
+            const waves = [
+                { color: "#D62828", wl: 115, amp: 24, phase: t * 2.1, yBase: height * 0.30 },
+                { color: "#141414", wl: 82, amp: 20, phase: t * 2.8 + 1.2, yBase: height * 0.52 },
+                { color: "#003DA5", wl: 56, amp: 17, phase: t * 3.6 + 2.4, yBase: height * 0.74 }
+            ];
+
+            waves.forEach((w) => {
+                ctx.save();
+                ctx.strokeStyle = w.color;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let x = 0; x <= width; x += 3) {
+                    const env = Math.sin((x / width) * Math.PI);
+                    const y = w.yBase + Math.sin((x / w.wl) * Math.PI * 2 - w.phase) * w.amp * (0.45 + 0.65 * env);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                requestAnimationFrame(renderHero);
+            }
+        }
+        requestAnimationFrame(renderHero);
+
+        /* =========================================================
+           3. SYMULATOR KOLORU NIEBA (RAYLEIGH + MIE + DROGA OPTYCZNA)
+           ========================================================= */
+        const skyUI = {
+            sunAlt: document.getElementById("sunAlt"),
+            aerosol: document.getElementById("aerosol"),
+            clouds: document.getElementById("clouds"),
+            sunAltVal: document.getElementById("sunAltVal"),
+            aerosolVal: document.getElementById("aerosolVal"),
+            cloudsVal: document.getElementById("cloudsVal"),
+            airMassInfo: document.getElementById("airMassInfo"),
+            skyCanvas: document.getElementById("skyCanvas"),
+            skySpectrumCanvas: document.getElementById("skySpectrumCanvas"),
+            skyExplanation: document.getElementById("skyExplanation")
+        };
+
+        function wavelengthToRGB(nm) {
+            let r = 0, g = 0, b = 0;
+            if (nm >= 380 && nm < 440) {
+                r = -(nm - 440) / (440 - 380);
+                b = 1;
+            } else if (nm >= 440 && nm < 490) {
+                g = (nm - 440) / (490 - 440);
+                b = 1;
+            } else if (nm >= 490 && nm < 510) {
+                g = 1;
+                b = -(nm - 510) / (510 - 490);
+            } else if (nm >= 510 && nm < 580) {
+                r = (nm - 510) / (580 - 510);
+                g = 1;
+            } else if (nm >= 580 && nm < 645) {
+                r = 1;
+                g = -(nm - 645) / (645 - 580);
+            } else if (nm >= 645 && nm <= 780) {
+                r = 1;
+            }
+
+            let factor = 1;
+            if (nm >= 380 && nm < 420) factor = 0.3 + 0.7 * (nm - 380) / (420 - 380);
+            else if (nm > 700 && nm <= 780) factor = 0.3 + 0.7 * (780 - nm) / (780 - 700);
+
+            const gamma = 0.82;
+            return [
+                Math.round(255 * Math.pow(Math.max(0, r * factor), gamma)),
+                Math.round(255 * Math.pow(Math.max(0, g * factor), gamma)),
+                Math.round(255 * Math.pow(Math.max(0, b * factor), gamma))
+            ];
+        }
+
+        function computeAirMass(altDeg) {
+            const clamped = Math.max(-4, altDeg);
+            const zenithDeg = 90 - clamped;
+            if (zenithDeg >= 90) {
+                return 36 + (zenithDeg - 90) * 4;
+            }
+            const zRad = (zenithDeg * Math.PI) / 180;
+            return 1 / (Math.cos(zRad) + 0.50572 * Math.pow(96.07995 - zenithDeg, -1.6364));
+        }
+
+        function updateSkySimulation() {
+            const alt = parseFloat(skyUI.sunAlt.value);
+            const aer = parseFloat(skyUI.aerosol.value) / 100;
+            const cld = parseFloat(skyUI.clouds.value) / 100;
+
+            skyUI.sunAltVal.textContent = alt.toFixed(0);
+            skyUI.aerosolVal.textContent = (aer * 100).toFixed(0);
+            skyUI.cloudsVal.textContent = (cld * 100).toFixed(0);
+
+            const airMass = computeAirMass(alt);
+            skyUI.airMassInfo.textContent = `Droga optyczna: ${airMass.toFixed(2)} × atmosfera`;
+
+            const wavelengths = [];
+            const directSpec = [];
+            const skySpec = [];
+
+            const tauRayleigh550 = 0.11;
+            const tauMie550 = 0.025 + aer * 0.55;
+
+            let rayR = 0, rayG = 0, rayB = 0;
+            let mieR = 0, mieG = 0, mieB = 0;
+            let sunR = 0, sunG = 0, sunB = 0;
+
+            for (let nm = 380; nm <= 740; nm += 5) {
+                wavelengths.push(nm);
+                const ratio = 550 / nm;
+                const tauR = tauRayleigh550 * Math.pow(ratio, 4);
+                const tauM = tauMie550 * Math.pow(ratio, 1.0);
+
+                const trans = Math.exp(-(tauR + tauM) * airMass);
+                const rayWeight = tauR * Math.exp(-(tauR * 0.35 + tauM * 0.25) * Math.max(0.8, airMass * 0.5));
+                const mieWeight = tauM * Math.exp(-(tauR * 0.45 + tauM * 0.35) * Math.max(0.8, airMass * 0.65));
+                const scatterWeight = rayWeight * 1.6 + mieWeight * 0.7;
+
+                directSpec.push(trans);
+                skySpec.push(scatterWeight);
+
+                const [cr, cg, cb] = wavelengthToRGB(nm);
+                sunR += trans * cr;
+                sunG += trans * cg;
+                sunB += trans * cb;
+
+                rayR += rayWeight * cr;
+                rayG += rayWeight * cg;
+                rayB += rayWeight * cb;
+
+                mieR += mieWeight * cr;
+                mieG += mieWeight * cg;
+                mieB += mieWeight * cb;
+            }
+
+            const maxRay = Math.max(1e-6, rayR, rayG, rayB);
+            const normRayR = rayR / maxRay;
+            const normRayG = rayG / maxRay;
+            const normRayB = rayB / maxRay;
+
+            const maxMie = Math.max(1e-6, mieR, mieG, mieB);
+            const normMieR = mieR / maxMie;
+            const normMieG = mieG / maxMie;
+            const normMieB = mieB / maxMie;
+
+            const daylightFactor = Math.max(0.14, Math.min(1, (alt + 5) / 22));
+            const mieBlend = Math.min(0.85, aer * 0.75 + 0.08);
+
+            const baseR = (normRayR * 0.28 + normMieR * 0.72) * (1 - mieBlend) + normMieR * mieBlend;
+            const baseG = (normRayG * 0.62 + normMieG * 0.38) * (1 - mieBlend) + normMieG * mieBlend;
+            const baseB = (normRayB * 1.00) * (1 - mieBlend) + normMieB * mieBlend;
+
+            const peakBase = Math.max(0.25, baseR, baseG, baseB);
+            let zenithR = (baseR / peakBase) * 78 * daylightFactor;
+            let zenithG = (baseG / peakBase) * 156 * daylightFactor;
+            let zenithB = (baseB / peakBase) * 245 * daylightFactor;
+
+            const cloudShade = (175 + 55 * daylightFactor);
+            const cldMix = Math.pow(cld, 0.85) * 0.9;
+            zenithR = zenithR * (1 - cldMix) + cloudShade * 0.94 * cldMix;
+            zenithG = zenithG * (1 - cldMix) + cloudShade * 0.97 * cldMix;
+            zenithB = zenithB * (1 - cldMix) + cloudShade * 1.00 * cldMix;
+
+            const lowSun = Math.max(0, Math.min(1, (20 - alt) / 24)) * (1 - cld * 0.65);
+            const horizR = Math.min(255, zenithR + (245 - zenithR) * (0.45 + 0.55 * lowSun));
+            const horizG = Math.min(255, zenithG + (215 - zenithG) * 0.42 - lowSun * 55 * (1 - aer * 0.4));
+            const horizB = Math.min(255, zenithB + (242 - zenithB) * 0.45 - lowSun * 125);
+
+            const maxSun = Math.max(1, sunR, sunG, sunB);
+            const sR = Math.round((sunR / maxSun) * 255);
+            const sG = Math.round((sunG / maxSun) * 245);
+            const sB = Math.round((sunB / maxSun) * 225);
+
+            {
+                const { ctx, width, height } = setupHiDPICanvas(skyUI.skyCanvas, 230);
+                const grad = ctx.createLinearGradient(0, 0, 0, height - 34);
+                grad.addColorStop(0, `rgb(${Math.round(Math.max(0, Math.min(255, zenithR)))}, ${Math.round(Math.max(0, Math.min(255, zenithG)))}, ${Math.round(Math.max(0, Math.min(255, zenithB)))})`);
+                grad.addColorStop(1, `rgb(${Math.round(Math.max(0, Math.min(255, horizR)))}, ${Math.round(Math.max(0, Math.min(255, horizG)))}, ${Math.round(Math.max(0, Math.min(255, horizB)))})`);
+
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, width, height - 34);
+
+                const sunY = (height - 38) * (1 - Math.max(-0.04, alt) / 90);
+                const sunX = width * 0.72;
+                const sunAlpha = Math.max(0.08, 1 - cld * 0.92);
+
+                ctx.save();
+                ctx.globalAlpha = sunAlpha;
+                const halo = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 54);
+                halo.addColorStop(0, `rgba(${sR}, ${sG}, ${sB}, 0.95)`);
+                halo.addColorStop(0.4, `rgba(${sR}, ${sG}, ${sB}, 0.35)`);
+                halo.addColorStop(1, `rgba(${sR}, ${sG}, ${sB}, 0)`);
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(sunX, sunY, 54, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = `rgb(${sR}, ${sG}, ${sB})`;
+                ctx.beginPath();
+                ctx.arc(sunX, sunY, 15, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                const groundY = height - 34;
+                ctx.fillStyle = "#141414";
+                ctx.fillRect(0, groundY, width, 4);
+                ctx.fillStyle = "#F7B801";
+                ctx.fillRect(0, groundY + 4, width * 0.28, 30);
+                ctx.fillStyle = "#F7F5EE";
+                ctx.fillRect(width * 0.28, groundY + 4, width * 0.54, 30);
+                ctx.fillStyle = "#003DA5";
+                ctx.fillRect(width * 0.82, groundY + 4, width * 0.18, 30);
+
+                ctx.fillStyle = "#141414";
+                ctx.fillRect(width * 0.28, groundY + 4, 3, 30);
+                ctx.fillRect(width * 0.82, groundY + 4, 3, 30);
+
+                ctx.font = "800 11px Segoe UI, sans-serif";
+                ctx.fillText("HORYZONT OBSERWATORA", width * 0.28 + 12, groundY + 23);
+            }
+
+            {
+                const { ctx, width, height } = setupHiDPICanvas(skyUI.skySpectrumCanvas, 175);
+                const padL = 38, padR = 16, padT = 16, padB = 28;
+                const pw = width - padL - padR;
+                const ph = height - padT - padB;
+
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = "#FCFBF7";
+                ctx.fillRect(0, 0, width, height);
+
+                for (let i = 0; i < wavelengths.length - 1; i++) {
+                    const [r, g, b] = wavelengthToRGB(wavelengths[i]);
+                    const x1 = padL + (i / (wavelengths.length - 1)) * pw;
+                    const x2 = padL + ((i + 1) / (wavelengths.length - 1)) * pw;
+                    ctx.fillStyle = `rgb(${r},${g},${b})`;
+                    ctx.fillRect(x1, padT + ph, Math.ceil(x2 - x1), 7);
+                }
+
+                ctx.strokeStyle = "#141414";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(padL, padT);
+                ctx.lineTo(padL, padT + ph);
+                ctx.lineTo(padL + pw, padT + ph);
+                ctx.stroke();
+
+                const maxSkyVal = Math.max(0.01, ...skySpec);
+
+                ctx.strokeStyle = "#003DA5";
+                ctx.lineWidth = 2.8;
+                ctx.beginPath();
+                wavelengths.forEach((nm, i) => {
+                    const x = padL + (i / (wavelengths.length - 1)) * pw;
+                    const norm = Math.min(1, skySpec[i] / maxSkyVal);
+                    const y = padT + ph - norm * (ph - 6);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+
+                ctx.strokeStyle = "#D62828";
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                wavelengths.forEach((nm, i) => {
+                    const x = padL + (i / (wavelengths.length - 1)) * pw;
+                    const norm = Math.min(1, directSpec[i]);
+                    const y = padT + ph - norm * (ph - 6);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+
+                ctx.fillStyle = "#141414";
+                ctx.font = "700 10px Segoe UI, sans-serif";
+                ctx.fillText("380 nm", padL, height - 5);
+                ctx.fillText("550 nm", padL + pw * 0.45, height - 5);
+                ctx.fillText("740 nm", padL + pw - 36, height - 5);
+                ctx.fillText("I(λ)", 8, padT + 10);
+            }
+
+            let msg = "";
+            if (cld > 0.7) {
+                msg = "<strong>Dominacja chmur (rozpraszanie Mie na dużych kropelkach):</strong> Kropelki wody o średnicy 10–20 µm są znacznie większe od długości fali światła widzialnego. Rozpraszają wszystkie barwy niemal jednakowo — stąd biało-szary wygląd zachmurzonego nieba.";
+            } else if (alt <= 6) {
+                msg = "<strong>Niskie Słońce (długa droga optyczna w atmosferze):</strong> Promienie przebywają kilkanaście razy dłuższą drogę niż w południe. Krótkie fale niebieskie i zielone zostają rozproszone po drodze, a do obserwatora dociera niemal wyłącznie czerwień i pomarańcz.";
+            } else if (aer > 0.65) {
+                msg = "<strong>Wysokie zapylenie / aerozole:</strong> Większe cząstki pyłu osłabiają selektywność prawa Rayleigha (λ⁻⁴). Błękit nieba staje się mleczny i wyblakły, a przy horyzoncie pojawia się rdzawa poświata.";
+            } else {
+                msg = "<strong>Czysta atmosfera (rozpraszanie Rayleigha):</strong> Cząsteczki N₂ i O₂ rozpraszają krótkie fale niebieskie ponad 4-krotnie silniej niż czerwone, nadając niebu głęboki błękit, podczas gdy Słońce świeci niemal pełnym białym widmem.";
+            }
+            skyUI.skyExplanation.innerHTML = msg;
+        }
+
+        [skyUI.sunAlt, skyUI.aerosol, skyUI.clouds].forEach((el) => {
+            el.addEventListener("input", updateSkySimulation);
+        });
+
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                skyUI.sunAlt.value = btn.dataset.sun;
+                skyUI.aerosol.value = btn.dataset.aer;
+                skyUI.clouds.value = btn.dataset.cld;
+                updateSkySimulation();
+            });
+        });
+
+        /* =========================================================
+           4. LABORATORIUM CZOPKÓW S, M, L I PARADOKS RÓŻU
+           ========================================================= */
+        const coneUI = {
+            beamB: document.getElementById("beamB"),
+            beamG: document.getElementById("beamG"),
+            beamR: document.getElementById("beamR"),
+            beamBVal: document.getElementById("beamBVal"),
+            beamGVal: document.getElementById("beamGVal"),
+            beamRVal: document.getElementById("beamRVal"),
+            smlReadout: document.getElementById("smlReadout"),
+            perceivedColorBox: document.getElementById("perceivedColorBox"),
+            coneCanvas: document.getElementById("coneCanvas"),
+            coneExplanation: document.getElementById("coneExplanation")
+        };
+
+        function gaussian(x, mu, sigma) {
+            const d = (x - mu) / sigma;
+            return Math.exp(-0.5 * d * d);
+        }
+
+        function coneSensitivity(nm) {
+            const s = gaussian(nm, 445, 24);
+            const m = gaussian(nm, 535, 34);
+            const l = gaussian(nm, 575, 38) + 0.16 * gaussian(nm, 445, 22);
+            return { s, m, l };
+        }
+
+        function updateConeSimulation() {
+            const iB = parseFloat(coneUI.beamB.value) / 100;
+            const iG = parseFloat(coneUI.beamG.value) / 100;
+            const iR = parseFloat(coneUI.beamR.value) / 100;
+
+            coneUI.beamBVal.textContent = (iB * 100).toFixed(0);
+            coneUI.beamGVal.textContent = (iG * 100).toFixed(0);
+            coneUI.beamRVal.textContent = (iR * 100).toFixed(0);
+
+            const c450 = coneSensitivity(450);
+            const c540 = coneSensitivity(540);
+            const c650 = coneSensitivity(650);
+
+            const S = Math.min(1, iB * c450.s + iG * c540.s + iR * c650.s);
+            const M = Math.min(1, iB * c450.m + iG * c540.m + iR * c650.m);
+            const L = Math.min(1, iB * c450.l + iG * c540.l + iR * c650.l);
+
+            coneUI.smlReadout.textContent = `Pobudzenie: S = ${(S * 100).toFixed(0)}%, M = ${(M * 100).toFixed(0)}%, L = ${(L * 100).toFixed(0)}%`;
+
+            const rPx = Math.round(Math.min(255, (iR * 235 + iG * 45) * 1.05));
+            const gPx = Math.round(Math.min(255, (iG * 225 + iB * 35) * 1.05));
+            const bPx = Math.round(Math.min(255, (iB * 245 + iR * 25) * 1.05));
+
+            coneUI.perceivedColorBox.style.backgroundColor = `rgb(${rPx}, ${gPx}, ${bPx})`;
+            const lum = 0.299 * rPx + 0.587 * gPx + 0.114 * bPx;
+            coneUI.perceivedColorBox.style.color = lum > 135 ? "#141414" : "#FFFFFF";
+            coneUI.perceivedColorBox.textContent = `RGB(${rPx}, ${gPx}, ${bPx})`;
+
+            const { ctx, width, height } = setupHiDPICanvas(coneUI.coneCanvas, 235);
+            const padL = 40, padR = 16, padT = 18, padB = 28;
+            const pw = width - padL - padR;
+            const ph = height - padT - padB;
+
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "#FCFBF7";
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.strokeStyle = "#E3DFD3";
+            ctx.lineWidth = 1;
+            for (let g = 1; g <= 4; g++) {
+                const gy = padT + (ph * g) / 4;
+                ctx.beginPath();
+                ctx.moveTo(padL, gy);
+                ctx.lineTo(padL + pw, gy);
+                ctx.stroke();
+            }
+
+            ctx.strokeStyle = "#141414";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT);
+            ctx.lineTo(padL, padT + ph);
+            ctx.lineTo(padL + pw, padT + ph);
+            ctx.stroke();
+
+            const xForNm = (nm) => padL + ((nm - 380) / (720 - 380)) * pw;
+
+            const curves = [
+                { key: "s", color: "#003DA5", label: "S (445 nm)" },
+                { key: "m", color: "#15803D", label: "M (535 nm)" },
+                { key: "l", color: "#D62828", label: "L (575 nm)" }
+            ];
+
+            curves.forEach((c) => {
+                ctx.strokeStyle = c.color;
+                ctx.lineWidth = 2.6;
+                ctx.beginPath();
+                for (let nm = 380; nm <= 720; nm += 3) {
+                    const val = coneSensitivity(nm)[c.key];
+                    const x = xForNm(nm);
+                    const y = padT + ph - val * (ph - 10);
+                    if (nm === 380) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            });
+
+            const beams = [
+                { nm: 450, val: iB, color: "#003DA5" },
+                { nm: 540, val: iG, color: "#15803D" },
+                { nm: 650, val: iR, color: "#D62828" }
+            ];
+
+            beams.forEach((b) => {
+                if (b.val <= 0.01) return;
+                const bx = xForNm(b.nm);
+                const by = padT + ph - b.val * (ph - 10);
+                ctx.save();
+                ctx.strokeStyle = b.color;
+                ctx.setLineDash([5, 4]);
+                ctx.lineWidth = 2.4;
+                ctx.beginPath();
+                ctx.moveTo(bx, padT + ph);
+                ctx.lineTo(bx, by);
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.fillStyle = b.color;
+                ctx.beginPath();
+                ctx.arc(bx, by, 5, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            ctx.fillStyle = "#141414";
+            ctx.font = "700 10px Segoe UI, sans-serif";
+            ctx.fillText("380 nm", padL, height - 6);
+            ctx.fillText("550 nm", xForNm(550) - 18, height - 6);
+            ctx.fillText("720 nm", padL + pw - 36, height - 6);
+            ctx.fillText("Czułość", 4, padT + 10);
+
+            if (iB > 0.35 && iR > 0.35 && iG < 0.25) {
+                coneUI.coneExplanation.innerHTML = "<strong>Paradoks różu / magenty:</strong> Aktywne są jednocześnie czopki S (niebieskie) i L (czerwone), podczas gdy czopki M milczą. W widmie słonecznym nie istnieje pojedyncza długość fali dająca taki sygnał — róż to konstrukcja naszego układu nerwowego zamykająca widmo w koło barw!";
+            } else if (iR > 0.45 && iG > 0.45 && iB < 0.2) {
+                coneUI.coneExplanation.innerHTML = "<strong>Metameria żółci:</strong> Oko odbiera silny sygnał z czopków L i M oraz niemal zero z S. Dokładnie taki sam stosunek sygnałów wywołuje monochromatyczne światło sodowe o długości fali 580 nm — mimo że w tej mieszaninie nie ma ani jednego fotonu 580 nm!";
+            } else if (iB > 0.6 && iG > 0.6 && iR > 0.6) {
+                coneUI.coneExplanation.innerHTML = "<strong>Wrażenie bieli:</strong> Wszystkie trzy populacje czopków (S, M, L) są pobudzone w zbliżonym stopniu. Dla ludzkiego oka zbalansowana mieszanina trzech wąskich wiązek jest nieodróżnialna od pełnego, ciągłego widma słonecznego.";
+            } else {
+                coneUI.coneExplanation.innerHTML = "<strong>Trójchromatyczność widzenia:</strong> Przesuwaj suwaki natężenia wiązek 450 nm, 540 nm i 650 nm, aby zobaczyć, jak z zaledwie trzech liczb (S, M, L) mózg buduje całą przestrzeń barw.";
+            }
+        }
+
+        [coneUI.beamB, coneUI.beamG, coneUI.beamR].forEach((el) => {
+            el.addEventListener("input", updateConeSimulation);
+        });
+
+        document.querySelectorAll(".cone-preset").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                coneUI.beamB.value = btn.dataset.b;
+                coneUI.beamG.value = btn.dataset.g;
+                coneUI.beamR.value = btn.dataset.r;
+                updateConeSimulation();
+            });
+        });
+
+        /* =========================================================
+           5. INTERFERENCJA W CIENKICH WARSTWACH + ANIMACJA FAL
+           ========================================================= */
+        const filmUI = {
+            filmD: document.getElementById("filmD"),
+            filmN: document.getElementById("filmN"),
+            filmAngle: document.getElementById("filmAngle"),
+            filmDVal: document.getElementById("filmDVal"),
+            filmNVal: document.getElementById("filmNVal"),
+            filmAngleVal: document.getElementById("filmAngleVal"),
+            filmColorBox: document.getElementById("filmColorBox"),
+            filmPeakInfo: document.getElementById("filmPeakInfo"),
+            filmAnimInfo: document.getElementById("filmAnimInfo"),
+            filmWaveCanvas: document.getElementById("filmWaveCanvas"),
+            filmCanvas: document.getElementById("filmCanvas"),
+            filmExplanation: document.getElementById("filmExplanation")
+        };
+
+        let filmState = {
+            d: 260,
+            n: 1.33,
+            thetaDeg: 15,
+            cosThetaT: 0.98,
+            opd: 680,
+            bestNm: 544,
+            rgb: [20, 180, 120]
+        };
+
+        function updateFilmSimulation() {
+            const d = parseFloat(filmUI.filmD.value);
+            const n = parseFloat(filmUI.filmN.value);
+            const thetaDeg = parseFloat(filmUI.filmAngle.value);
+
+            filmUI.filmDVal.textContent = d.toFixed(0);
+            filmUI.filmNVal.textContent = n.toFixed(2);
+            filmUI.filmAngleVal.textContent = thetaDeg.toFixed(0);
+
+            const thetaRad = (thetaDeg * Math.PI) / 180;
+            const sinThetaT = Math.sin(thetaRad) / n;
+            const cosThetaT = Math.sqrt(Math.max(0, 1 - sinThetaT * sinThetaT));
+
+            const opd = 2 * n * d * cosThetaT;
+
+            const wavelengths = [];
+            const refl = [];
+            let sumR = 0, sumG = 0, sumB = 0, normCount = 0;
+            let bestNm = 0, bestVal = -1;
+
+            for (let nm = 380; nm <= 740; nm += 4) {
+                wavelengths.push(nm);
+                const phase = (2 * Math.PI * opd) / nm + Math.PI;
+                const intensity = Math.pow(Math.cos(phase / 2), 2);
+                refl.push(intensity);
+
+                if (intensity > bestVal) {
+                    bestVal = intensity;
+                    bestNm = nm;
+                }
+
+                const [cr, cg, cb] = wavelengthToRGB(nm);
+                sumR += intensity * cr;
+                sumG += intensity * cg;
+                sumB += intensity * cb;
+                normCount += 255;
+            }
+
+            const rOut = Math.round(Math.min(255, (sumR / (normCount * 0.34)) * 255));
+            const gOut = Math.round(Math.min(255, (sumG / (normCount * 0.34)) * 255));
+            const bOut = Math.round(Math.min(255, (sumB / (normCount * 0.34)) * 255));
+
+            filmState = {
+                d,
+                n,
+                thetaDeg,
+                cosThetaT,
+                opd,
+                bestNm,
+                rgb: [rOut, gOut, bOut]
+            };
+
+            filmUI.filmColorBox.style.backgroundColor = `rgb(${rOut}, ${gOut}, ${bOut})`;
+            const lum = 0.299 * rOut + 0.587 * gOut + 0.114 * bOut;
+            filmUI.filmColorBox.style.color = lum > 135 ? "#141414" : "#FFFFFF";
+            filmUI.filmColorBox.textContent = d < 40 ? "Czarna błonka (wygaszenie)" : `Barwa odbita • RGB(${rOut}, ${gOut}, ${bOut})`;
+            filmUI.filmPeakInfo.textContent = `Maksimum wzmocnienia: ${bestNm} nm (2nd cos θₜ = ${opd.toFixed(0)} nm)`;
+            filmUI.filmAnimInfo.textContent = `λ_max = ${bestNm} nm | Δφ_optyczne = ${((2 * Math.PI * opd) / Math.max(380, bestNm) + Math.PI).toFixed(2)} rad`;
+
+            const { ctx, width, height } = setupHiDPICanvas(filmUI.filmCanvas, 225);
+            const padL = 40, padR = 16, padT = 18, padB = 28;
+            const pw = width - padL - padR;
+            const ph = height - padT - padB;
+
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "#FCFBF7";
+            ctx.fillRect(0, 0, width, height);
+
+            for (let i = 0; i < wavelengths.length - 1; i++) {
+                const [r, g, b] = wavelengthToRGB(wavelengths[i]);
+                const x1 = padL + (i / (wavelengths.length - 1)) * pw;
+                const x2 = padL + ((i + 1) / (wavelengths.length - 1)) * pw;
+                const hBar = refl[i] * (ph - 8);
+                ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.78)`;
+                ctx.fillRect(x1, padT + ph - hBar, Math.ceil(x2 - x1), hBar);
+            }
+
+            ctx.strokeStyle = "#141414";
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            wavelengths.forEach((nm, i) => {
+                const x = padL + (i / (wavelengths.length - 1)) * pw;
+                const y = padT + ph - refl[i] * (ph - 8);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            ctx.strokeStyle = "#141414";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT);
+            ctx.lineTo(padL, padT + ph);
+            ctx.lineTo(padL + pw, padT + ph);
+            ctx.stroke();
+
+            ctx.fillStyle = "#141414";
+            ctx.font = "700 10px Segoe UI, sans-serif";
+            ctx.fillText("380 nm", padL, height - 6);
+            ctx.fillText("560 nm", padL + pw * 0.46, height - 6);
+            ctx.fillText("740 nm", padL + pw - 36, height - 6);
+            ctx.fillText("R(λ)", 8, padT + 10);
+
+            if (d < 45) {
+                filmUI.filmExplanation.innerHTML = "<strong>Czarna błonka Newtona:</strong> Gdy grubość warstwy spada poniżej ok. 40 nm, droga optyczna wewnątrz błonki jest bliska zeru, a przesunięcie fazy o π przy pierwszym odbiciu powoduje interferencję destruktywną w całym zakresie widzialnym — bańka staje się ciemna tuż przed pęknięciem.";
+            } else if (d > 580) {
+                filmUI.filmExplanation.innerHTML = "<strong>Wysokie rzędy interferencji:</strong> Przy grubszych warstwach (powyżej 600 nm) w widmie widzialnym mieści się wiele maksimów i minimów jednocześnie. Oko uśrednia te gęste prążki, przez co barwa staje się pastelowa lub niemal biała.";
+            } else {
+                filmUI.filmExplanation.innerHTML = "<strong>Iryzacja (zmiana barwy z kątem):</strong> Zwiększ kąt padania θ suwakiem — maleje wtedy cos θₜ, czyli skraca się droga optyczna wewnątrz warstwy, a maksimum odbicia przesuwa się ku krótszym falom (ku niebieskiemu).";
+            }
+        }
+
+        function renderFilmWaveAnimation(ts) {
+            const { ctx, width, height } = setupHiDPICanvas(filmUI.filmWaveCanvas, 122);
+            const t = (ts || 0) * 0.003;
+
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "#FCFBF7";
+            ctx.fillRect(0, 0, width, height);
+
+            const stripH = 16;
+            const stripY = height - stripH;
+            const topY = 24;
+            const maxFilmH = Math.max(20, stripY - topY - 12);
+            const filmH = Math.max(16, Math.min(maxFilmH, 16 + (filmState.d / 750) * (maxFilmH - 16)));
+            const botY = topY + filmH;
+
+            const [wr, wg, wb] = wavelengthToRGB(filmState.bestNm);
+            const waveColor = filmState.d < 40 ? "#141414" : `rgb(${wr}, ${wg}, ${wb})`;
+
+            ctx.fillStyle = "rgba(0, 61, 165, 0.12)";
+            ctx.fillRect(0, topY, width, filmH);
+
+            ctx.fillStyle = "#141414";
+            ctx.fillRect(0, topY - 2, width, 3);
+            ctx.fillRect(0, botY - 1, width, 3);
+
+            ctx.fillStyle = "#141414";
+            ctx.fillRect(0, stripY - 2, width, 2);
+            ctx.fillStyle = "#F7B801";
+            ctx.fillRect(0, stripY, width * 0.2, stripH);
+            ctx.fillStyle = "#D62828";
+            ctx.fillRect(width * 0.2, stripY, width * 0.2, stripH);
+            ctx.fillStyle = "#003DA5";
+            ctx.fillRect(width * 0.4, stripY, width * 0.6, stripH);
+
+            const thetaRad = (filmState.thetaDeg * Math.PI) / 180;
+            const sinThetaT = Math.sin(thetaRad) / filmState.n;
+            const thetaTRad = Math.asin(Math.max(-0.95, Math.min(0.95, sinThetaT)));
+
+            const hitTopX = width * 0.36;
+            const startX = hitTopX - Math.tan(thetaRad) * topY;
+            const hitBotX = hitTopX + Math.tan(thetaTRad) * filmH;
+            const exitTopX = hitBotX + Math.tan(thetaTRad) * filmH;
+            const outTopX = exitTopX + Math.tan(thetaRad) * topY;
+            const outReflX = hitTopX + Math.tan(thetaRad) * topY;
+
+            ctx.save();
+            ctx.strokeStyle = "rgba(20, 20, 20, 0.32)";
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(startX, 0);
+            ctx.lineTo(hitTopX, topY);
+            ctx.lineTo(outReflX, 0);
+            ctx.moveTo(hitTopX, topY);
+            ctx.lineTo(hitBotX, botY);
+            ctx.lineTo(exitTopX, topY);
+            ctx.lineTo(outTopX, 0);
+            ctx.stroke();
+            ctx.restore();
+
+            const k = (Math.PI * 2) / 30;
+            const amp = filmState.d < 40 ? 1.8 : 5.5;
+
+            ctx.strokeStyle = "#D62828";
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            const steps1 = 44;
+            for (let i = 0; i <= steps1; i++) {
+                const u = i / steps1;
+                const px = hitTopX + (outReflX - hitTopX) * u;
+                const py = topY * (1 - u);
+                const dist = Math.hypot(px - hitTopX, py - topY);
+                const yOff = Math.sin(k * dist + t * 2.2 + Math.PI) * amp;
+                if (i === 0) ctx.moveTo(px, py + yOff);
+                else ctx.lineTo(px, py + yOff);
+            }
+            ctx.stroke();
+
+            const pathLen1 = Math.hypot(hitBotX - hitTopX, filmH);
+            const pathLen2 = Math.hypot(exitTopX - hitBotX, filmH);
+            const pathLen3 = Math.hypot(outTopX - exitTopX, topY);
+            const phaseLag = (2 * Math.PI * filmState.opd) / Math.max(380, filmState.bestNm);
+
+            ctx.strokeStyle = waveColor;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            for (let i = 0; i <= 30; i++) {
+                const u = i / 30;
+                const px = hitTopX + (hitBotX - hitTopX) * u;
+                const py = topY + filmH * u;
+                const yOff = Math.sin(k * (u * pathLen1) - t * 2.2) * amp;
+                if (i === 0) ctx.moveTo(px, py + yOff);
+                else ctx.lineTo(px, py + yOff);
+            }
+            for (let i = 1; i <= 30; i++) {
+                const u = i / 30;
+                const px = hitBotX + (exitTopX - hitBotX) * u;
+                const py = botY - filmH * u;
+                const yOff = Math.sin(k * (pathLen1 + u * pathLen2) - t * 2.2 + Math.PI) * amp;
+                ctx.lineTo(px, py + yOff);
+            }
+            for (let i = 1; i <= 36; i++) {
+                const u = i / 36;
+                const px = exitTopX + (outTopX - exitTopX) * u;
+                const py = topY * (1 - u);
+                const yOff = Math.sin(k * (pathLen1 + pathLen2 + u * pathLen3) - t * 2.2 + phaseLag) * amp;
+                ctx.lineTo(px, py + yOff);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = "#141414";
+            ctx.font = "800 10px Segoe UI, sans-serif";
+            ctx.fillText("POWIETRZE (n = 1.00)", 10, 13);
+            ctx.fillText(`WARSTWA (n = ${filmState.n.toFixed(2)}, d = ${filmState.d.toFixed(0)} nm)`, 10, topY + filmH / 2 + 3);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillText(`INTERFERENCJA • λ_max = ${filmState.bestNm} nm`, width * 0.43, stripY + 11);
+
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                requestAnimationFrame(renderFilmWaveAnimation);
+            }
+        }
+        requestAnimationFrame(renderFilmWaveAnimation);
+
+        [filmUI.filmD, filmUI.filmN, filmUI.filmAngle].forEach((el) => {
+            el.addEventListener("input", updateFilmSimulation);
+        });
+
+        /* =========================================================
+           INICJALIZACJA WSZYSTKICH SYMULACJI I RESIZE
+           ========================================================= */
+        function initAll() {
+            updateSkySimulation();
+            updateConeSimulation();
+            updateFilmSimulation();
+        }
+
+        window.addEventListener("resize", () => {
+            initAll();
+        });
+
+        initAll();
+    </script>
+</body>
+</html>
